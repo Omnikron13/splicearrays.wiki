@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>tree: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/omnikron13/splicearrays/tree/node.go (54.5%)</option>
+				
+				<option value="file1">github.com/omnikron13/splicearrays/tree/slab.go (100.0%)</option>
+				
+				<option value="file2">github.com/omnikron13/splicearrays/tree/tree.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package tree
+
+import "fmt"
+
+// A node can either be a leaf or a branch.
+// If it is a branch it contains an index to the left and right child nodes.
+// If it is a leaf, it contains an index into the data slab, and the length of the sub-sequence.
+type node struct {
+        leaf bool
+        x, y uint32
+}
+
+// Left returns the left child node index of a branch node. If the node is a leaf, it returns 0, and an error.
+func (n *node) Left() (uint32, error) <span class="cov0" title="0">{
+        if n.leaf </span><span class="cov0" title="0">{
+                return 0, fmt.Errorf("node is a leaf")
+        }</span>
+        <span class="cov0" title="0">return n.x, nil</span>
+}
+
+// Right returns the right child node index of a branch node. If the node is a leaf, it returns 0, and an error.
+func (n *node) Right() (uint32, error) <span class="cov0" title="0">{
+        if n.leaf </span><span class="cov0" title="0">{
+                return 0, fmt.Errorf("node is a leaf")
+        }</span>
+        <span class="cov0" title="0">return n.y, nil</span>
+}
+
+// Start returns the starting index for the sequence a leaf node.
+// It will return 0 and an error for branch nodes, where there isn't a meaningful response.
+func (n *node) Start() (uint32, error) <span class="cov0" title="0">{
+        if n.leaf </span><span class="cov0" title="0">{
+                return n.x, nil
+        }</span>
+        <span class="cov0" title="0">return 0, fmt.Errorf("node is a branch")</span>
+}
+
+// Length returns the length of the sequence stored by a leaf node.
+// It will return 0 and an error for branch nodes, where there isn't a meaningful response.
+func (n *node) Length() (uint32, error) <span class="cov8" title="1">{
+        if n.leaf </span><span class="cov8" title="1">{
+                return n.y, nil
+        }</span>
+        <span class="cov0" title="0">return 0, fmt.Errorf("node is a branch")</span>
+}
+
+// String() returns a string representation of the node.
+func (n *node) String() string <span class="cov8" title="1">{
+        if n.leaf </span><span class="cov8" title="1">{
+                return fmt.Sprintf("leaf {index: %d length: %d}", n.x, n.y)
+        }</span> else<span class="cov8" title="1"> {
+                return fmt.Sprintf("branch {left: %d right: %d}", n.x, n.y)
+        }</span>
+}
+
+// remove removes a range of indices from a leaf node.
+// Returns either two leaves if both sides of the range are not empty, one leaf &amp; nil if one side is empty,
+// or nil, nil if the entire range of the leaf is removed.
+func (n node) remove(start, length uint32) (*node, *node) <span class="cov8" title="1">{
+        // TODO: deal with branch nodes
+        // TODO: handle invalid inputs (start out of bounds, start+length out of bounds, split at 0 or n.y)
+        if length == n.y </span><span class="cov8" title="1">{
+                return nil, nil
+        }</span>
+        <span class="cov8" title="1">if start == 0 </span><span class="cov8" title="1">{
+                return &amp;node{leaf: true, x: n.x + length, y: n.y - length}, nil
+        }</span>
+        <span class="cov8" title="1">if start+length == n.y </span><span class="cov8" title="1">{
+                return &amp;node{leaf: true, x: n.x, y: n.y - length}, nil
+        }</span>
+        <span class="cov8" title="1">return &amp;node{leaf: true, x: n.x, y: start}, &amp;node{leaf: true, x: n.x + start + length, y: n.y - (start + length)}</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package tree
+
+// Slab is the interface for all the slab implementations in this package.
+type Slab[T any] interface {
+        // Add adds items to the slab and returns the start index and number of added items.
+        Add(items ...T) (start uint32, length uint32)
+        // Get returns the item at the given index.
+        Get(index uint32) T
+        // GetRef returns a reference to the item at the given index.
+        GetRef(index uint32) *T
+        // Len returns the total number of items in the slab.
+        Len() uint32
+        // SliceIter returns a channel that iterates over length items from the start index.
+        SliceIter(start uint32, length uint32) chan T
+}
+
+// MinimalSlab is the bare minimum implementation of a Slab.
+// It is primarily intended to be used as a placeholder, for testing, benchmarking, etc.
+type MinimalSlab[T any] []T
+
+func (s *MinimalSlab[T]) Add(items ...T) (start uint32, length uint32) <span class="cov8" title="1">{
+        start = uint32(len(*s))
+        length = uint32(len(items))
+        *s = append(*s, items...)
+        return
+}</span>
+
+func (s MinimalSlab[T]) Get(index uint32) T <span class="cov8" title="1">{
+        return s[index]
+}</span>
+
+func (s MinimalSlab[T]) GetRef(index uint32) *T <span class="cov8" title="1">{
+        return &amp;s[index]
+}</span>
+
+func (s MinimalSlab[T]) Len() uint32 <span class="cov8" title="1">{
+        return uint32(len(s))
+}</span>
+
+func (s MinimalSlab[T]) SliceIter(start uint32, end uint32) chan T <span class="cov8" title="1">{
+        // TODO Error handling
+        length := end - start
+        c := make(chan T, 1)
+        go func() </span><span class="cov8" title="1">{
+                for i := start; i &lt; start+length; i++ </span><span class="cov8" title="1">{
+                        c &lt;- s.Get(i)
+                }</span>
+                <span class="cov8" title="1">close(c)</span>
+        }()
+        <span class="cov8" title="1">return c</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package tree
+
+import (
+        "unsafe"
+)
+
+// NODE_BYTE_SIZE is the size of a node in bytes.
+const NODE_BYTE_SIZE = unsafe.Sizeof(node{})
+
+// SLAB_CHUNK_SIZE is the number of bytes new tree_slabs are initialized to hold by default, as well as ideally
+// the number of new bytes to allocate at a time when the slab is full.
+const SLAB_CHUNK_SIZE = 4096
+
+// INITIAL_SLAB_CAPACITY is the number of nodes new tree_slabs are initialized to hold by default.
+const INITIAL_SLAB_CAPACITY = SLAB_CHUNK_SIZE / int(NODE_BYTE_SIZE)
+
+// A TreeSlab is a slab-allocated array of nodes.
+// It is used to store a tree structure which doesn't suffer from the fragmentation issues that a
+// pointer-based tree would.
+// In theory this should improve performance issues related to virtual memory management, cache misses, and
+// garbage collection.
+type TreeSlab struct {
+        nodes Slab[node]
+}
+
+// newTreeSlab creates a new TreeSlab with an initial capacity of INITIAL_SLAB_CAPACITY.
+func NewTreeSlab() TreeSlab <span class="cov8" title="1">{
+        ms := make(MinimalSlab[node], 0, INITIAL_SLAB_CAPACITY)
+        return TreeSlab{nodes: &amp;ms}
+}</span>
+
+// Len returns the total number of items contained in the (sub)tree rooted at the given node index.
+func (ts *TreeSlab) Len(index uint32) (length uint32) <span class="cov8" title="1">{
+        for n := range ts.LeafIter(index) </span><span class="cov8" title="1">{
+                length += n.y
+        }</span>
+        <span class="cov8" title="1">return</span>
+}
+
+// addNode adds a node to the TreeSlab.
+// It returns the index of the added node.
+func (ts *TreeSlab) addNode(leaf bool, x, y uint32) uint32 <span class="cov8" title="1">{
+        i, _ := ts.nodes.Add(node{leaf, x, y})
+        return i
+}</span>
+
+// addBranch adds a branch node to the TreeSlab, as a convenience method.
+// It returns the index of the added node.
+func (ts *TreeSlab) addBranch(left, right uint32) uint32 <span class="cov8" title="1">{
+        return ts.addNode(false, left, right)
+}</span>
+
+// AddLeaf adds a leaf node to the TreeSlab, as a convenience method.
+// It returns the index of the added node.
+func (ts *TreeSlab) AddLeaf(index, length uint32) uint32 <span class="cov8" title="1">{
+        return ts.addNode(true, index, length)
+}</span>
+
+// insert inserts a new node into the TreeSlab at the given branch node index, returning a new branch node index.
+// The new node is inserted into the left or right subtree of the branch node, depending on the insert_index, or
+// into the leaf node at the specified insert_index.
+// The index of the new branch node can be used to replace the old branch node.
+func (ts *TreeSlab) insert(root_index, insert_index, new_node_index uint32) uint32 <span class="cov8" title="1">{
+        // short circuit out appending to index 0
+        if insert_index == 0 </span><span class="cov8" title="1">{
+                return ts.addBranch(new_node_index, root_index)
+        }</span>
+
+        // short circuit out appending to index end
+        <span class="cov8" title="1">if insert_index == ts.Len(root_index) </span><span class="cov8" title="1">{
+                return ts.addBranch(root_index, new_node_index)
+        }</span>
+
+        // short circuit out inserting into a leaf
+        <span class="cov8" title="1">if ts.nodes.Get(root_index).leaf </span><span class="cov8" title="1">{
+                l, r := ts.nodes.Get(root_index).remove(insert_index, 0)
+                return ts.addBranch(ts.AddLeaf(l.x, l.y), ts.addBranch(new_node_index, ts.AddLeaf(r.x, r.y)))
+        }</span>
+
+        // short circuit out appending to index in the middle of the two halves of a branch
+        <span class="cov8" title="1">bn := ts.nodes.Get(root_index)
+        l_len := ts.Len(bn.x)
+        if insert_index == l_len </span><span class="cov8" title="1">{
+                return ts.addBranch(bn.x, ts.addBranch(new_node_index, bn.y))
+        }</span>
+
+        // we can now assume insert_index is in the left or right half of a branch.
+        // In the left node would be slightly simpler, but we can adjust the insert_index for the right node.
+        <span class="cov8" title="1">if insert_index &lt; l_len </span><span class="cov8" title="1">{
+                return ts.addBranch(ts.insert(bn.x, insert_index, new_node_index), bn.y)
+        }</span>
+        <span class="cov8" title="1">return ts.addBranch(bn.x, ts.insert(bn.y, insert_index-l_len, new_node_index))</span>
+}
+
+// Remove removes a range of indices from the specified (sub)tree, returning a new leaf or branch node index, or nil
+// if the node is entirely removed.
+func (ts *TreeSlab) Remove(index, start, length uint32) *uint32 <span class="cov8" title="1">{
+        // TODO: handle invalid inputs
+        // short circuit out if the entire node is removed
+        if start == 0 &amp;&amp; length == ts.Len(index) </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+
+        // handle leaf nodes
+        <span class="cov8" title="1">if ts.nodes.Get(index).leaf </span><span class="cov8" title="1">{
+                l, r := ts.nodes.Get(index).remove(start, length)
+                if r == nil </span><span class="cov8" title="1">{
+                        i := ts.AddLeaf(l.x, l.y)
+                        return &amp;i
+                }</span>
+                <span class="cov8" title="1">i := ts.addBranch(ts.AddLeaf(l.x, l.y), ts.AddLeaf(r.x, r.y))
+                return &amp;i</span>
+        }
+
+        // removing from the right side of the branch only
+        <span class="cov8" title="1">l_len := ts.Len(ts.nodes.Get(index).x)
+        if start &gt;= l_len </span><span class="cov8" title="1">{
+                r := ts.Remove(ts.nodes.Get(index).y, start-l_len, length)
+                if r == nil </span><span class="cov8" title="1">{
+                        return &amp;ts.nodes.GetRef(index).x
+                }</span>
+                <span class="cov8" title="1">bi := ts.addBranch(ts.nodes.Get(index).x, *r)
+                return &amp;bi</span>
+        }
+
+        // removing from the left side of the branch only
+        <span class="cov8" title="1">if start+length &lt;= l_len </span><span class="cov8" title="1">{
+                l := ts.Remove(ts.nodes.Get(index).x, start, length)
+                if l == nil </span><span class="cov8" title="1">{
+                        return &amp;ts.nodes.GetRef(index).y
+                }</span>
+                <span class="cov8" title="1">bi := ts.addBranch(*l, ts.nodes.Get(index).y)
+                return &amp;bi</span>
+        }
+
+        // removing from both sides of the branch
+        <span class="cov8" title="1">li := ts.Remove(ts.nodes.Get(index).x, start, l_len-start)
+        ri := ts.Remove(ts.nodes.Get(index).y, 0, length-(l_len-start))
+        bi := ts.addBranch(*li, *ri)
+        return &amp;bi</span>
+}
+
+// WalkTree is a recursive function that walks the tree starting at a given index.
+// It calls the given function on each node in the tree.
+func (ts *TreeSlab) WalkTree(index uint32, f func(*node)) <span class="cov8" title="1">{
+        f(ts.nodes.GetRef(index))
+        if !ts.nodes.Get(index).leaf </span><span class="cov8" title="1">{
+                ts.WalkTree(ts.nodes.Get(index).x, f)
+                ts.WalkTree(ts.nodes.Get(index).y, f)
+        }</span>
+}
+
+// TODO: remove this? rename it at least, if it really serves any purpose...
+// GetLeaves returns a slice of all the leaf node indexes in the TreeSlab (sub)tree starting at a given index.
+func (ts *TreeSlab) GetLeaves(index uint32) (leaves []node) <span class="cov8" title="1">{
+        for n := range ts.LeafIter(index) </span><span class="cov8" title="1">{
+                leaves = append(leaves, *n)
+        }</span>
+        <span class="cov8" title="1">return</span>
+}
+
+// LeafIter returns a channel that iterates over the leaf nodes in the (sub)tree starting at a given node index.
+func (ts *TreeSlab) LeafIter(index uint32) chan *node <span class="cov8" title="1">{
+        c := make(chan *node, 4)
+        go func() </span><span class="cov8" title="1">{
+                ts.WalkTree(index, func(n *node) </span><span class="cov8" title="1">{
+                        if n.leaf </span><span class="cov8" title="1">{
+                                c &lt;- n
+                        }</span>
+                })
+                <span class="cov8" title="1">close(c)</span>
+        }()
+        <span class="cov8" title="1">return c</span>
+}
+
+// IndexIter returns a channel that iterates over the indices represented by the leaf nodes in the (sub)tree starting
+// at a given node index.
+func (ts *TreeSlab) IndexIter(index uint32) chan uint32 <span class="cov8" title="1">{
+        c := make(chan uint32, 64)
+        go func() </span><span class="cov8" title="1">{
+                for n := range ts.LeafIter(index) </span><span class="cov8" title="1">{
+                        for i := n.x; i &lt; n.x+n.y; i++ </span><span class="cov8" title="1">{
+                                c &lt;- i
+                        }</span>
+                }
+                <span class="cov8" title="1">close(c)</span>
+        }()
+        <span class="cov8" title="1">return c</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
