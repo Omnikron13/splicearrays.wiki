@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1712766447982,
+  "lastUpdate": 1712767252504,
   "repoUrl": "https://github.com/Omnikron13/splicearrays",
   "entries": {
     "Linux Benchmark": [
@@ -6336,6 +6336,798 @@ window.BENCHMARK_DATA = {
             "value": 5,
             "unit": "allocs/op",
             "extra": "3276 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "joey.sabey@gmx.com",
+            "name": "Joey Sabey",
+            "username": "Omnikron13"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c84f2e6f1e2c3ca27d9b47029a54bd82a8e93966",
+          "message": "ci: Update README.md\n\nfix badge",
+          "timestamp": "2024-04-10T16:55:05+01:00",
+          "tree_id": "7567e647abcd5d9b3d3b27d40cfe1561c28f1fc4",
+          "url": "https://github.com/Omnikron13/splicearrays/commit/c84f2e6f1e2c3ca27d9b47029a54bd82a8e93966"
+        },
+        "date": 1712767252087,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random",
+            "value": 82370838,
+            "unit": "ns/op\t  509208 B/op\t    8203 allocs/op",
+            "extra": "145 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - ns/op",
+            "value": 82370838,
+            "unit": "ns/op",
+            "extra": "145 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - B/op",
+            "value": 509208,
+            "unit": "B/op",
+            "extra": "145 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - allocs/op",
+            "value": 8203,
+            "unit": "allocs/op",
+            "extra": "145 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random",
+            "value": 81993616,
+            "unit": "ns/op\t  509208 B/op\t    8203 allocs/op",
+            "extra": "146 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - ns/op",
+            "value": 81993616,
+            "unit": "ns/op",
+            "extra": "146 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - B/op",
+            "value": 509208,
+            "unit": "B/op",
+            "extra": "146 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - allocs/op",
+            "value": 8203,
+            "unit": "allocs/op",
+            "extra": "146 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random",
+            "value": 82235802,
+            "unit": "ns/op\t  509208 B/op\t    8203 allocs/op",
+            "extra": "145 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - ns/op",
+            "value": 82235802,
+            "unit": "ns/op",
+            "extra": "145 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - B/op",
+            "value": 509208,
+            "unit": "B/op",
+            "extra": "145 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - allocs/op",
+            "value": 8203,
+            "unit": "allocs/op",
+            "extra": "145 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random",
+            "value": 81760955,
+            "unit": "ns/op\t  509208 B/op\t    8203 allocs/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - ns/op",
+            "value": 81760955,
+            "unit": "ns/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - B/op",
+            "value": 509208,
+            "unit": "B/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_random - allocs/op",
+            "value": 8203,
+            "unit": "allocs/op",
+            "extra": "145 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew",
+            "value": 83995536,
+            "unit": "ns/op\t  510488 B/op\t    8227 allocs/op",
+            "extra": "142 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - ns/op",
+            "value": 83995536,
+            "unit": "ns/op",
+            "extra": "142 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - B/op",
+            "value": 510488,
+            "unit": "B/op",
+            "extra": "142 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - allocs/op",
+            "value": 8227,
+            "unit": "allocs/op",
+            "extra": "142 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew",
+            "value": 83390605,
+            "unit": "ns/op\t  510514 B/op\t    8227 allocs/op",
+            "extra": "142 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - ns/op",
+            "value": 83390605,
+            "unit": "ns/op",
+            "extra": "142 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - B/op",
+            "value": 510514,
+            "unit": "B/op",
+            "extra": "142 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - allocs/op",
+            "value": 8227,
+            "unit": "allocs/op",
+            "extra": "142 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew",
+            "value": 83237456,
+            "unit": "ns/op\t  510496 B/op\t    8227 allocs/op",
+            "extra": "144 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - ns/op",
+            "value": 83237456,
+            "unit": "ns/op",
+            "extra": "144 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - B/op",
+            "value": 510496,
+            "unit": "B/op",
+            "extra": "144 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - allocs/op",
+            "value": 8227,
+            "unit": "allocs/op",
+            "extra": "144 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew",
+            "value": 83329256,
+            "unit": "ns/op\t  510495 B/op\t    8227 allocs/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - ns/op",
+            "value": 83329256,
+            "unit": "ns/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - B/op",
+            "value": 510495,
+            "unit": "B/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_left_skew - allocs/op",
+            "value": 8227,
+            "unit": "allocs/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew",
+            "value": 83982489,
+            "unit": "ns/op\t  510488 B/op\t    8227 allocs/op",
+            "extra": "142 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - ns/op",
+            "value": 83982489,
+            "unit": "ns/op",
+            "extra": "142 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - B/op",
+            "value": 510488,
+            "unit": "B/op",
+            "extra": "142 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - allocs/op",
+            "value": 8227,
+            "unit": "allocs/op",
+            "extra": "142 times"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew",
+            "value": 83558621,
+            "unit": "ns/op\t  510491 B/op\t    8227 allocs/op",
+            "extra": "142 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - ns/op",
+            "value": 83558621,
+            "unit": "ns/op",
+            "extra": "142 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - B/op",
+            "value": 510491,
+            "unit": "B/op",
+            "extra": "142 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - allocs/op",
+            "value": 8227,
+            "unit": "allocs/op",
+            "extra": "142 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew",
+            "value": 83606514,
+            "unit": "ns/op\t  510493 B/op\t    8227 allocs/op",
+            "extra": "142 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - ns/op",
+            "value": 83606514,
+            "unit": "ns/op",
+            "extra": "142 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - B/op",
+            "value": 510493,
+            "unit": "B/op",
+            "extra": "142 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - allocs/op",
+            "value": 8227,
+            "unit": "allocs/op",
+            "extra": "142 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew",
+            "value": 83371823,
+            "unit": "ns/op\t  510524 B/op\t    8227 allocs/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - ns/op",
+            "value": 83371823,
+            "unit": "ns/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - B/op",
+            "value": 510524,
+            "unit": "B/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkGenerateUnbalancedTree/generate_right_skew - allocs/op",
+            "value": 8227,
+            "unit": "allocs/op",
+            "extra": "142 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep",
+            "value": 2921076,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "4117 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - ns/op",
+            "value": 2921076,
+            "unit": "ns/op",
+            "extra": "4117 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "4117 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "4117 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep",
+            "value": 3132844,
+            "unit": "ns/op\t     545 B/op\t       5 allocs/op",
+            "extra": "3796 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - ns/op",
+            "value": 3132844,
+            "unit": "ns/op",
+            "extra": "3796 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - B/op",
+            "value": 545,
+            "unit": "B/op",
+            "extra": "3796 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3796 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep",
+            "value": 3553916,
+            "unit": "ns/op\t     545 B/op\t       5 allocs/op",
+            "extra": "3325 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - ns/op",
+            "value": 3553916,
+            "unit": "ns/op",
+            "extra": "3325 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - B/op",
+            "value": 545,
+            "unit": "B/op",
+            "extra": "3325 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3325 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep",
+            "value": 3533990,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3412 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - ns/op",
+            "value": 3533990,
+            "unit": "ns/op",
+            "extra": "3412 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3412 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_deep - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3412 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide",
+            "value": 2447499,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "4887 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - ns/op",
+            "value": 2447499,
+            "unit": "ns/op",
+            "extra": "4887 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "4887 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "4887 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide",
+            "value": 2578162,
+            "unit": "ns/op\t     545 B/op\t       5 allocs/op",
+            "extra": "4677 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - ns/op",
+            "value": 2578162,
+            "unit": "ns/op",
+            "extra": "4677 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - B/op",
+            "value": 545,
+            "unit": "B/op",
+            "extra": "4677 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "4677 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide",
+            "value": 2655687,
+            "unit": "ns/op\t     547 B/op\t       5 allocs/op",
+            "extra": "4489 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - ns/op",
+            "value": 2655687,
+            "unit": "ns/op",
+            "extra": "4489 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - B/op",
+            "value": 547,
+            "unit": "B/op",
+            "extra": "4489 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "4489 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide",
+            "value": 2664336,
+            "unit": "ns/op\t     551 B/op\t       5 allocs/op",
+            "extra": "4430 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - ns/op",
+            "value": 2664336,
+            "unit": "ns/op",
+            "extra": "4430 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - B/op",
+            "value": 551,
+            "unit": "B/op",
+            "extra": "4430 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/balanced_wide - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "4430 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random",
+            "value": 3136821,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3907 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - ns/op",
+            "value": 3136821,
+            "unit": "ns/op",
+            "extra": "3907 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3907 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3907 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random",
+            "value": 3331954,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3630 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - ns/op",
+            "value": 3331954,
+            "unit": "ns/op",
+            "extra": "3630 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3630 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3630 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random",
+            "value": 3740351,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3213 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - ns/op",
+            "value": 3740351,
+            "unit": "ns/op",
+            "extra": "3213 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3213 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3213 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random",
+            "value": 3698731,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3222 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - ns/op",
+            "value": 3698731,
+            "unit": "ns/op",
+            "extra": "3222 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3222 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_random - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3222 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left",
+            "value": 3105843,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3878 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - ns/op",
+            "value": 3105843,
+            "unit": "ns/op",
+            "extra": "3878 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3878 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3878 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left",
+            "value": 3300601,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3622 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - ns/op",
+            "value": 3300601,
+            "unit": "ns/op",
+            "extra": "3622 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3622 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3622 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left",
+            "value": 3637419,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3312 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - ns/op",
+            "value": 3637419,
+            "unit": "ns/op",
+            "extra": "3312 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3312 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3312 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left",
+            "value": 3630364,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3328 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - ns/op",
+            "value": 3630364,
+            "unit": "ns/op",
+            "extra": "3328 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3328 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_left - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3328 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right",
+            "value": 3117798,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3958 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - ns/op",
+            "value": 3117798,
+            "unit": "ns/op",
+            "extra": "3958 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3958 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3958 times"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right",
+            "value": 3279511,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3709 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - ns/op",
+            "value": 3279511,
+            "unit": "ns/op",
+            "extra": "3709 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3709 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3709 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right",
+            "value": 3655095,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3308 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - ns/op",
+            "value": 3655095,
+            "unit": "ns/op",
+            "extra": "3308 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3308 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3308 times\n3 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right",
+            "value": 3635613,
+            "unit": "ns/op\t     544 B/op\t       5 allocs/op",
+            "extra": "3332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - ns/op",
+            "value": 3635613,
+            "unit": "ns/op",
+            "extra": "3332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "3332 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkIndexIter/unbalanced_right - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "3332 times\n4 procs"
           }
         ]
       }
